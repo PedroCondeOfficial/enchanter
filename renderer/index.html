@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ENCHANTER — Text Sorcery Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div class="enchanter">
+      <div class="scanlines" aria-hidden="true"></div>
+
+      <header class="app-header">
+        <p class="header-deco">◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆</p>
+        <h1 class="app-title">⚔&nbsp;&nbsp;ENCHANTER&nbsp;&nbsp;⚔</h1>
+        <p class="app-subtitle">Text Sorcery Engine &nbsp;·&nbsp; Python Edition</p>
+        <p class="header-deco">◆ ◇ ◆ ◇ ◆ ◇ ◆ ◇ ◆</p>
+      </header>
+
+      <main class="workspace">
+
+        <!-- Input Panel -->
+        <section class="panel">
+          <div class="panel-hd">◈ SCROLL OF INPUT</div>
+          <textarea id="input-text" class="text-area" placeholder="Enter text to transform..."></textarea>
+          <div class="panel-ft">
+            <span id="input-stats">0 chars · 0 words</span>
+          </div>
+        </section>
+
+        <!-- Script Panel -->
+        <section class="panel script-panel">
+          <div class="panel-hd">⚡ ARCANE SCRIPT &nbsp;<span class="py-badge">PYTHON</span></div>
+
+          <input id="script-name" class="name-input" placeholder="Script name..." />
+
+          <textarea id="script-code" class="text-area code-area" spellcheck="false"></textarea>
+
+          <div class="controls">
+            <button id="cast-btn" class="btn btn-cast">⚡ CAST</button>
+            <button id="interrupt-btn" class="btn btn-interrupt" style="display:none">✕ INTERRUPT</button>
+            <button id="save-btn" class="btn btn-save" disabled>⬡ BIND</button>
+            <button id="clear-btn" class="btn btn-clear">✕ CLEAR</button>
+            <label class="auto-label">
+              <input id="auto-check" type="checkbox" class="auto-check" />
+              AUTO
+            </label>
+          </div>
+
+          <div id="py-status" class="py-status" style="display:none"></div>
+          <div id="error-msg"  class="error-msg"  style="display:none"></div>
+          <div id="status-msg" class="status-msg" style="display:none"></div>
+
+          <div class="library">
+            <button id="lib-toggle" class="lib-toggle">
+              <span id="lib-title">📜 TOME OF SCRIPTS (0)</span>
+              <span id="lib-arrow">▲</span>
+            </button>
+            <div id="lib-body" class="lib-body">
+              <div class="lib-tools">
+                <button id="examples-toggle" class="btn btn-sm btn-ghost">▼ EXAMPLES</button>
+                <button id="folder-btn" class="btn btn-sm btn-ghost" style="margin-left:auto">⬡ FOLDER</button>
+              </div>
+              <div id="lib-path" class="lib-path"></div>
+              <div id="examples-list"></div>
+              <div id="lib-empty" class="lib-empty">No scripts bound yet…</div>
+              <div id="scripts-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Output Panel -->
+        <section class="panel">
+          <div class="panel-hd">◈ SCROLL OF OUTPUT</div>
+          <textarea id="output-text" class="text-area output-area" readonly placeholder="Output will manifest here..."></textarea>
+          <div class="panel-ft">
+            <span id="output-stats">0 chars · 0 words</span>
+            <button id="copy-btn" class="copy-btn" style="display:none">⎘ COPY</button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+    <script type="module" src="./renderer.js"></script>
+  </body>
+</html>

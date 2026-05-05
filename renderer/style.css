@@ -1,0 +1,421 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: #030008;
+}
+
+body {
+  font-family: 'Share Tech Mono', 'Courier New', monospace;
+  color: #ddc8ff;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #060010; }
+::-webkit-scrollbar-thumb { background: #330066; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #6600cc; }
+
+/* ── Layout ─────────────────────────────────────────────────────────────── */
+.enchanter {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 35% at 50% 0%, #1a004088 0%, transparent 70%),
+    radial-gradient(ellipse 35% 20% at 85% 100%, #00112244 0%, transparent 60%),
+    #030008;
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 2px,
+    rgba(0,0,0,0.1) 2px,
+    rgba(0,0,0,0.1) 4px
+  );
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.app-header {
+  flex-shrink: 0;
+  text-align: center;
+  padding: 0.7rem 1rem 0.55rem;
+  border-bottom: 1px solid #2d0060;
+  background: linear-gradient(180deg, #0d001f 0%, transparent 100%);
+  position: relative;
+}
+
+.app-header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 5%;
+  right: 5%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #9900ff, #00ccff, #9900ff, transparent);
+  box-shadow: 0 0 8px #9900ff66;
+}
+
+.header-deco {
+  font-size: 0.6rem;
+  letter-spacing: 0.55em;
+  color: #440077;
+}
+
+.app-title {
+  font-family: 'Orbitron', 'Share Tech Mono', monospace;
+  font-size: clamp(1.5rem, 4vw, 2.6rem);
+  font-weight: 900;
+  color: #cc44ff;
+  letter-spacing: 0.15em;
+  line-height: 1.2;
+  margin: 0.25rem 0 0.1rem;
+  text-shadow:
+    0 0 10px #aa00ff,
+    0 0 25px #aa00ff88,
+    0 0 55px #aa00ff33;
+}
+
+.app-subtitle {
+  font-size: 0.68rem;
+  color: #664488;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+/* ── Workspace grid ──────────────────────────────────────────────────────── */
+.workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  gap: 0.65rem;
+  padding: 0.65rem;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ── Panels ──────────────────────────────────────────────────────────────── */
+.panel {
+  display: flex;
+  flex-direction: column;
+  background: #080015;
+  border: 1px solid #350070;
+  overflow: hidden;
+  min-height: 0;
+  position: relative;
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #6600cc55, transparent);
+  z-index: 1;
+}
+
+.panel-hd {
+  flex-shrink: 0;
+  padding: 0.4rem 0.7rem;
+  background: #0d0020;
+  border-bottom: 1px solid #260050;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  color: #7733aa;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.py-badge {
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  color: #3d9970;
+  border: 1px solid #1d5535;
+  padding: 0.05rem 0.3rem;
+  border-radius: 2px;
+}
+
+.panel-ft {
+  flex-shrink: 0;
+  padding: 0.3rem 0.7rem;
+  background: #070012;
+  border-top: 1px solid #1e0040;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.62rem;
+  color: #3d1a5c;
+}
+
+/* ── Text areas ──────────────────────────────────────────────────────────── */
+.text-area {
+  flex: 1 1 0;
+  background: transparent;
+  border: none;
+  color: #ddc8ff;
+  font-family: 'Share Tech Mono', 'Courier New', monospace;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  padding: 0.7rem;
+  resize: none;
+  outline: none;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.text-area::placeholder { color: #2d0d44; }
+.text-area:focus { background: rgba(110, 0, 220, 0.03); }
+
+.code-area {
+  color: #00dd77;
+  font-size: 0.82rem;
+  min-height: 80px;
+}
+
+.output-area { color: #77ccee; }
+
+/* ── Script panel ────────────────────────────────────────────────────────── */
+.script-panel { border-color: #5500aa; }
+
+.name-input {
+  flex-shrink: 0;
+  width: 100%;
+  background: #0c001e;
+  border: none;
+  border-bottom: 1px solid #260050;
+  color: #cc44ff;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.82rem;
+  padding: 0.42rem 0.7rem;
+  outline: none;
+  letter-spacing: 0.08em;
+}
+.name-input::placeholder { color: #2d0d44; }
+.name-input:focus { background: #0f0028; border-bottom-color: #7700cc; }
+
+/* ── Controls ────────────────────────────────────────────────────────────── */
+.controls {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.55rem;
+  background: #090018;
+  border-top: 1px solid #1e0040;
+  border-bottom: 1px solid #1e0040;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: 1px;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.12s, box-shadow 0.12s, color 0.12s;
+}
+.btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+.btn-cast  { color: #ffcc00; border-color: #886600; }
+.btn-cast:hover:not(:disabled) { background: #ffcc0010; box-shadow: 0 0 12px #ffcc0044; color: #ffdd44; }
+
+.btn-interrupt { color: #ff4466; border-color: #881133; }
+.btn-interrupt:hover { background: #ff446610; box-shadow: 0 0 12px #ff446644; }
+
+.btn-save  { color: #00ee77; border-color: #008844; }
+.btn-save:hover:not(:disabled) { background: #00ee7710; box-shadow: 0 0 12px #00ee7744; }
+
+.btn-clear { color: #ff4466; border-color: #881133; }
+.btn-clear:hover:not(:disabled) { background: #ff446610; box-shadow: 0 0 12px #ff446644; }
+
+.btn-ghost { color: #442266; border-color: #2a1140; }
+.btn-ghost:hover:not(:disabled) { color: #8855bb; border-color: #553388; }
+
+.btn-sm { font-size: 0.62rem; padding: 0.18rem 0.42rem; }
+
+.auto-label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  color: #3d1a5c;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  margin-left: auto;
+  user-select: none;
+}
+.auto-check { accent-color: #aa00ff; cursor: pointer; }
+.auto-label:has(.auto-check:checked) { color: #9933dd; }
+
+/* ── Python status / error / success ─────────────────────────────────────── */
+.py-status {
+  flex-shrink: 0;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.68rem;
+}
+.py-status.loading { background: #0a0020; color: #6644aa; }
+.py-status.py-err  { background: #150008; color: #cc2244; border-bottom: 1px solid #440011; }
+
+.error-msg {
+  flex-shrink: 0;
+  padding: 0.3rem 0.7rem;
+  background: #140010;
+  color: #ff3355;
+  font-size: 0.68rem;
+  border-bottom: 1px solid #550020;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 80px;
+  overflow-y: auto;
+}
+
+.status-msg {
+  flex-shrink: 0;
+  padding: 0.3rem 0.7rem;
+  background: #001510;
+  color: #009944;
+  font-size: 0.68rem;
+  border-bottom: 1px solid #003322;
+}
+
+/* ── Library ─────────────────────────────────────────────────────────────── */
+.library {
+  flex-shrink: 0;
+  border-top: 1px solid #1e0040;
+  background: #060010;
+}
+
+.lib-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.35rem 0.7rem;
+  background: #080014;
+  border: none;
+  color: #553377;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: color 0.12s, background 0.12s;
+}
+.lib-toggle:hover { color: #8855bb; background: #0b0018; }
+
+.lib-body {
+  max-height: 190px;
+  overflow-y: auto;
+}
+
+.lib-tools {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.3rem 0.55rem;
+  border-bottom: 1px solid #150030;
+}
+
+.lib-path {
+  padding: 0.22rem 0.55rem;
+  font-size: 0.58rem;
+  color: #331155;
+  border-bottom: 1px solid #150030;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl;
+  text-align: left;
+}
+
+.lib-empty {
+  padding: 0.6rem;
+  color: #2d0d44;
+  font-size: 0.68rem;
+  text-align: center;
+  font-style: italic;
+}
+
+.script-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #10001f;
+  transition: background 0.1s;
+}
+.script-row:hover { background: #0d0020; }
+.script-row.active {
+  background: #110028;
+  border-left: 2px solid #8800ee;
+}
+
+.script-btn {
+  flex: 1;
+  text-align: left;
+  background: none;
+  border: none;
+  color: #8855bb;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+}
+.script-btn:hover { color: #cc44ff; }
+
+.example-row .script-btn { color: #2d7755; }
+.example-row .script-btn:hover { color: #00ee77; }
+
+.del-btn {
+  background: none;
+  border: none;
+  color: #2d0020;
+  font-size: 0.62rem;
+  padding: 0.35rem 0.45rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.1s;
+}
+.del-btn:hover { color: #ff3355; }
+
+/* ── Copy button ─────────────────────────────────────────────────────────── */
+.copy-btn {
+  background: none;
+  border: 1px solid #003355;
+  color: #006699;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem;
+  padding: 0.1rem 0.4rem;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  border-radius: 1px;
+  transition: all 0.12s;
+}
+.copy-btn:hover { background: #00669910; box-shadow: 0 0 8px #00669944; }
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 800px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .panel { min-height: 280px; }
+  .app-title { font-size: 1.4rem; }
+}

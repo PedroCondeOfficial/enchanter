@@ -1,0 +1,27 @@
+{
+  "name": "enchanter",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist":  "electron-builder"
+  },
+  "devDependencies": {
+    "electron":         "^34.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.enchanter.app",
+    "productName": "Enchanter",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*"
+    ],
+    "directories": { "output": "release" },
+    "linux": { "target": "AppImage" },
+    "mac":   { "target": "dmg" },
+    "win":   { "target": "nsis" }
+  }
+}
